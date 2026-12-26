@@ -9,9 +9,10 @@ import { EpisodeViewModel } from './episode-viewmodel';
 import { EpisodesLoadLazyArgs } from './episodes-table.component';
 
 @Component({
-  selector: 'app-episodes-bookmarks',
-  templateUrl: './episodes-bookmarks.component.html',
-  styleUrls: ['./episodes-bookmarks.component.scss']
+    selector: 'app-episodes-bookmarks',
+    templateUrl: './episodes-bookmarks.component.html',
+    styleUrls: ['./episodes-bookmarks.component.scss'],
+    standalone: false
 })
 export class EpisodesBookmarksComponent implements OnInit {
   episodes: EpisodeViewModel[];

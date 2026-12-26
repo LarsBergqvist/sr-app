@@ -18,10 +18,11 @@ import { SlideInAnimation } from './slide-animation';
 import { ShowEpisodeDetailsMessage } from './messages/show-episodedetails.message';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  animations: [SlideInAnimation]
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    animations: [SlideInAnimation],
+    standalone: false
 })
 export class AppComponent implements OnInit, OnDestroy {
   title = 'sr-app';

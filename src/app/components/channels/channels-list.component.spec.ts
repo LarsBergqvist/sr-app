@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { of } from 'rxjs';
 
 import { ChannelsListComponent } from './channels-list.component';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -12,7 +13,7 @@ describe('ChannelsListComponent', () => {
   beforeEach(
     waitForAsync(() => {
       service = {
-        getChannels: jasmine.createSpy('getChannels')
+        channels$: of([])
       };
       TestBed.configureTestingModule({
         declarations: [ChannelsListComponent],

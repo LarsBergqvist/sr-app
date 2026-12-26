@@ -16,8 +16,9 @@ import { SRApiService } from 'src/app/services/srapi.service';
 import { convertFromJSONstring } from 'src/app/utils/date-helper';
 
 @Component({
-  selector: 'app-channel-details',
-  templateUrl: './channel-details.component.html'
+    selector: 'app-channel-details',
+    templateUrl: './channel-details.component.html',
+    standalone: false
 })
 export class ChannelDetailsComponent implements OnInit, OnDestroy {
   playlist: Playlist;

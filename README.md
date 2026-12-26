@@ -9,6 +9,8 @@ An Angular application that uses the Open API of Swedish Public Radio
 
 # Setup
 
+Requires Node.js `^20.19.0`, `^22.12.0`, or `>=24.0.0`.
+
 ```
 cd sr-app
 yarn install

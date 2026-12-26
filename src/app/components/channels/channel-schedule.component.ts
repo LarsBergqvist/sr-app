@@ -15,9 +15,10 @@ import { SRApiService } from 'src/app/services/srapi.service';
 import { convertFromJSONstring } from 'src/app/utils/date-helper';
 
 @Component({
-  selector: 'app-channel-schedule',
-  templateUrl: './channel-schedule.component.html',
-  styleUrls: ['../common/datatable-styling.scss']
+    selector: 'app-channel-schedule',
+    templateUrl: './channel-schedule.component.html',
+    styleUrls: ['../common/datatable-styling.scss'],
+    standalone: false
 })
 export class ChannelScheduleComponent implements OnInit, OnDestroy {
   scheduledEpisodes: ScheduledEpisode[];

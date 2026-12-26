@@ -8,9 +8,10 @@ import { MessageBrokerService } from 'src/app/services/message-broker.service';
 import { ProgramsService } from 'src/app/services/programs.service';
 
 @Component({
-  selector: 'app-program-favorites',
-  templateUrl: './program-favorites.component.html',
-  styleUrls: ['./program-favorites.component.scss']
+    selector: 'app-program-favorites',
+    templateUrl: './program-favorites.component.html',
+    styleUrls: ['./program-favorites.component.scss'],
+    standalone: false
 })
 export class ProgramFavoritesComponent implements OnInit {
   programs: Program[];

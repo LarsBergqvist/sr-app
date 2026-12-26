@@ -13,9 +13,10 @@ export interface EpisodesLoadLazyArgs {
   first: number;
 }
 @Component({
-  selector: 'app-episodes-table',
-  templateUrl: './episodes-table.component.html',
-  styleUrls: ['../common/datatable-styling.scss', './episodes-table.component.scss']
+    selector: 'app-episodes-table',
+    templateUrl: './episodes-table.component.html',
+    styleUrls: ['../common/datatable-styling.scss', './episodes-table.component.scss'],
+    standalone: false
 })
 export class EpisodesTableComponent implements OnInit, AfterViewInit {
   @Input('episodes') episodes: EpisodeViewModel[];

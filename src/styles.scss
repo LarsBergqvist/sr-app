@@ -1,9 +1,5 @@
 @use './base.scss';
 @import 'primeicons/primeicons.css';
-//@import 'primeng/resources/themes/rhea/theme.css';
-//@import 'primeng/resources/themes/nova/theme.css';
-@import 'primeng/resources/themes/mira/theme.css';
-@import 'primeng/resources/primeng.min.css';
 @import 'primeflex/primeflex.css';
 
 * {
@@ -154,14 +150,14 @@
   width: 100%;
   z-index: 1000;
   margin-left: -8px;
-  background-color: var(--surface-50);
+  background-color: var(--p-surface-50);
   opacity: 1;
   max-height: 60px;
   min-height: 60px;
   border-left-width: 8px;
   border-right-width: 8px;
   border-style: solid;
-  border-color: var(--surface-50);
+  border-color: var(--p-surface-50);
 }
 
 .description-td {

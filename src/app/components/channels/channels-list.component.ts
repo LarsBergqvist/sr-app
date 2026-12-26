@@ -10,9 +10,10 @@ import { MessageBrokerService } from '../../services/message-broker.service';
 import { Ga4Service } from 'src/app/services/ga4.services';
 
 @Component({
-  selector: 'app-channels-list',
-  templateUrl: './channels-list.component.html',
-  styleUrls: ['../common/datatable-styling.scss']
+    selector: 'app-channels-list',
+    templateUrl: './channels-list.component.html',
+    styleUrls: ['../common/datatable-styling.scss'],
+    standalone: false
 })
 export class ChannelsListComponent implements OnInit {
   channels: Channel[];

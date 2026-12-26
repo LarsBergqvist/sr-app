@@ -5,9 +5,10 @@ import { EpisodeViewModel } from './episode-viewmodel';
 import { EpisodesLoadLazyArgs } from './episodes-table.component';
 
 @Component({
-  selector: 'app-episodes-list',
-  templateUrl: './episodes-list.component.html',
-  styleUrls: ['../common/datatable-styling.scss']
+    selector: 'app-episodes-list',
+    templateUrl: './episodes-list.component.html',
+    styleUrls: ['../common/datatable-styling.scss'],
+    standalone: false
 })
 export class EpisodesListComponent {
   episodes: EpisodeViewModel[];
