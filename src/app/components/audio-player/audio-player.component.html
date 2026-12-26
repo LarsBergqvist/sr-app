@@ -6,9 +6,9 @@
         </span>
     </div>
     <div class="audio-ctl-wrapper">
-        <audio class="audio-ctl" controls id="audio" preload="auto" autoplay="false" (play)="onPlay()"
+        <audio #audioPlayer class="audio-ctl" controls id="audio" preload="auto" (play)="onPlay()"
             (pause)="onPause()">
-            <source src="{{currentUrlToPlay}}" type="audio/mpeg">
+            <source #audioSource type="audio/mpeg">
             Your browser does not support the audio element.
         </audio>
     </div>
