@@ -4,8 +4,9 @@ import { ScheduledEpisode } from 'src/app/models/scheduled-episode';
 import { MessageBrokerService } from 'src/app/services/message-broker.service';
 
 @Component({
-  selector: 'app-scheduled-episode',
-  templateUrl: './scheduled-episode.component.html'
+    selector: 'app-scheduled-episode',
+    templateUrl: './scheduled-episode.component.html',
+    standalone: false
 })
 export class ScheduledEpisodeComponent {
   @Input() episode: ScheduledEpisode;

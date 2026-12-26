@@ -12,9 +12,10 @@ import { EpisodesLoadLazyArgs } from '../episodes/episodes-table.component';
 import { ProgramsService } from 'src/app/services/programs.service';
 
 @Component({
-  selector: 'app-program-details',
-  templateUrl: './program-details.component.html',
-  styleUrls: ['./program-details.component.scss']
+    selector: 'app-program-details',
+    templateUrl: './program-details.component.html',
+    styleUrls: ['./program-details.component.scss'],
+    standalone: false
 })
 export class ProgramDetailsComponent implements OnInit, OnDestroy {
   program: Program;

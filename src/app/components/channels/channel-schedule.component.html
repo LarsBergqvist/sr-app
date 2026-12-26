@@ -7,7 +7,8 @@
     <div>
         <span>
             <p-checkbox (onChange)="onFilterShowOnlyCurrentAndFutureClicked($event, dt3)" [(ngModel)]="localState.showPrevious"
-                [binary]="true" label="{{'Visa tidigare' | translate }}" class="onlycurrentandfuture-chk"></p-checkbox>
+                inputId="showPrevious" [binary]="true" class="onlycurrentandfuture-chk"></p-checkbox>
+            <label for="showPrevious">{{'Visa tidigare' | translate }}</label>
         </span>    
     </div>
     <hr>

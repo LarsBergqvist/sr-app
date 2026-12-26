@@ -16,16 +16,17 @@ import { ActivatedRoute } from '@angular/router';
 import { NavigateBackMessage } from 'src/app/messages/navigate-back.message';
 
 @Component({
-  selector: 'app-episode-details',
-  templateUrl: './episode-details.component.html',
-  styles: [
-    `
+    selector: 'app-episode-details',
+    templateUrl: './episode-details.component.html',
+    styles: [
+        `
       .episodes-img {
         float: left;
         margin: 5px;
       }
     `
-  ]
+    ],
+    standalone: false
 })
 export class EpisodeDetailsComponent implements OnInit, OnDestroy {
   songs: Song[];

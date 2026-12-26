@@ -13,9 +13,10 @@ import { Program } from '../../models/program';
 import { ProgramsService } from 'src/app/services/programs.service';
 
 @Component({
-  selector: 'app-programs-list',
-  templateUrl: './programs-list.component.html',
-  styleUrls: ['../common/datatable-styling.scss', './programs-list.component.scss']
+    selector: 'app-programs-list',
+    templateUrl: './programs-list.component.html',
+    styleUrls: ['../common/datatable-styling.scss', './programs-list.component.scss'],
+    standalone: false
 })
 export class ProgramsListComponent implements OnInit, OnDestroy, AfterViewInit {
   totalHits = 0;

@@ -9,9 +9,10 @@ import { ShowEpisodeDetailsMessage } from 'src/app/messages/show-episodedetails.
 import { TranslationService } from 'src/app/services/translation.service';
 
 @Component({
-  selector: 'app-audio-player',
-  templateUrl: './audio-player.component.html',
-  styleUrls: ['./audio-player.component.scss']
+    selector: 'app-audio-player',
+    templateUrl: './audio-player.component.html',
+    styleUrls: ['./audio-player.component.scss'],
+    standalone: false
 })
 export class AudioPlayerComponent implements OnInit {
   currentUrlToPlay = '';
