@@ -13,6 +13,6 @@ a {
 }
 .active {
   background-color: base.$mainaccentcolor;
-  color: var(--surface-50);
+  color: var(--p-primary-contrast-color);
   border-radius: 5px;
 }
