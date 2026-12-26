@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { PlayAudioMessage } from '../../messages/play-audio.message';
 import { MessageBrokerService } from '../../services/message-broker.service';
 import { filter, takeUntil } from 'rxjs/operators';
@@ -7,6 +7,7 @@ import { SRApiService } from 'src/app/services/srapi.service';
 import { ShowChannelDetailsMessage } from 'src/app/messages/show-channeldetails.message';
 import { ShowEpisodeDetailsMessage } from 'src/app/messages/show-episodedetails.message';
 import { TranslationService } from 'src/app/services/translation.service';
+import { LoggingService } from 'src/app/services/logging.service';
 
 @Component({
     selector: 'app-audio-player',
@@ -15,6 +16,8 @@ import { TranslationService } from 'src/app/services/translation.service';
     standalone: false
 })
 export class AudioPlayerComponent implements OnInit {
+  @ViewChild('audioPlayer', { static: true }) private audioPlayer: ElementRef<HTMLAudioElement>;
+  @ViewChild('audioSource', { static: true }) private audioSource: ElementRef<HTMLSourceElement>;
   currentUrlToPlay = '';
   currentStation = '';
   private unsubscribe$ = new Subject();
@@ -26,7 +29,8 @@ export class AudioPlayerComponent implements OnInit {
   constructor(
     private readonly broker: MessageBrokerService,
     private readonly srApiService: SRApiService,
-    private readonly translate: TranslationService
+    private readonly translate: TranslationService,
+    private readonly logging: LoggingService
   ) {}
 
   ngOnInit(): void {
@@ -36,7 +40,7 @@ export class AudioPlayerComponent implements OnInit {
         takeUntil(this.unsubscribe$),
         filter((message) => message instanceof PlayAudioMessage)
       )
-      .subscribe(async (message: PlayAudioMessage) => {
+      .subscribe((message: PlayAudioMessage) => {
         if (!message) return;
         if (!message.url) return;
         this.episodeId = message.episodeId;
@@ -48,12 +52,10 @@ export class AudioPlayerComponent implements OnInit {
         } else {
           this.prefixText = '';
         }
-        const audio: any = document.getElementById('audio');
+        const audio = this.audioPlayer.nativeElement;
         if (message.url === this.currentUrlToPlay) {
           if (audio?.paused) {
-            audio.load();
-            audio.play();
-            this.isPlaying = true;
+            this.play(audio);
           } else {
             audio?.pause();
             this.isPlaying = false;
@@ -61,11 +63,19 @@ export class AudioPlayerComponent implements OnInit {
         } else {
           this.currentStation = message.title;
           this.currentUrlToPlay = message.url;
-          audio?.load();
-          audio?.play();
-          this.isPlaying = true;
+          this.audioSource.nativeElement.src = message.url;
+          audio.load();
+          this.play(audio);
         }
       });
+  }
+
+  private play(audio: HTMLAudioElement): void {
+    audio.play().catch((error: unknown) => {
+      const details = error instanceof Error ? error.message : String(error);
+      this.logging.logError(`Audio playback failed: ${details}`);
+      this.isPlaying = false;
+    });
   }
 
   ngOnDestroy() {
